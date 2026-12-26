@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+  "name": "tbl_outlook",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 4000,
+    "width": 1240,
+    "height": 260,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_sector"
+                    }
+                  },
+                  "Property": "sector_name"
+                }
+              },
+              "queryRef": "dim_sector.sector_name",
+              "nativeQueryRef": "Sector",
+              "displayName": "Sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "outlook_2027"
+                    }
+                  },
+                  "Property": "2027 Volume Growth"
+                }
+              },
+              "queryRef": "outlook_2027.2027 Volume Growth",
+              "nativeQueryRef": "2027 volume",
+              "displayName": "2027 volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "outlook_2027"
+                    }
+                  },
+                  "Property": "2027 Volume Low 80"
+                }
+              },
+              "queryRef": "outlook_2027.2027 Volume Low 80",
+              "nativeQueryRef": "Low (80%)",
+              "displayName": "Low (80%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "outlook_2027"
+                    }
+                  },
+                  "Property": "2027 Volume High 80"
+                }
+              },
+              "queryRef": "outlook_2027.2027 Volume High 80",
+              "nativeQueryRef": "High (80%)",
+              "displayName": "High (80%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "outlook_2027"
+                    }
+                  },
+                  "Property": "2027 Value Growth"
+                }
+              },
+              "queryRef": "outlook_2027.2027 Value Growth",
+              "nativeQueryRef": "2027 value",
+              "displayName": "2027 value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Selected Model"
+                }
+              },
+              "queryRef": "fact_accuracy.Selected Model",
+              "nativeQueryRef": "Model",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Selected Model MAPE"
+                }
+              },
+              "queryRef": "fact_accuracy.Selected Model MAPE",
+              "nativeQueryRef": "Backtest MAPE",
+              "displayName": "Backtest MAPE"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Forecast summary by sector'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

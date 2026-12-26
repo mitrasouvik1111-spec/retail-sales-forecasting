@@ -1,0 +1,123 @@
+table fact_retail_metrics
+	lineageTag: 978e2df3-c93a-5fec-b3b6-4c4d1d6ca34d
+
+	measure 'Latest Month' = CALCULATE(MAX(fact_retail_metrics[month]), REMOVEFILTERS(dim_date))
+		formatString: mmm yyyy
+		lineageTag: 03c2061c-659d-5b00-90d6-9f698236d652
+
+	measure 'Data To' = "Data to " & FORMAT([Latest Month], "mmm yyyy")
+		lineageTag: 4a68b0aa-2de6-5fcb-98b6-66f852ca0341
+
+	measure 'Volume Index' = AVERAGE(fact_retail_metrics[volume_index])
+		formatString: #,0.0
+		lineageTag: ab60e076-b778-5b20-a8f7-467dd25cbc37
+
+	measure 'Value Index' = AVERAGE(fact_retail_metrics[value_index])
+		formatString: #,0.0
+		lineageTag: d842c1f5-690d-5bd7-ad74-5929c689df47
+
+	measure 'Volume (since 2018)' = IF(MAX(dim_date[year]) >= 2018, [Volume Index])
+		formatString: #,0.0
+		lineageTag: 15474ab9-e1d2-5a25-9525-93dd432ce230
+
+	measure 'Volume (since 2019)' = IF(MAX(dim_date[year]) >= 2019, [Volume Index])
+		formatString: #,0.0
+		lineageTag: fbf3d23f-213b-5cf4-abb0-f29516c5278d
+
+	measure 'Value (since 2019)' = IF(MAX(dim_date[year]) >= 2019, [Value Index])
+		formatString: #,0.0
+		lineageTag: b2b36450-14f5-558c-83e6-e9a51a9a9b76
+
+	measure 'Implied Price (since 2019)' = IF(MAX(dim_date[year]) >= 2019, AVERAGE(fact_retail_metrics[implied_price_index]))
+		formatString: #,0.0
+		lineageTag: 50b04f28-2b18-5cd3-a142-f1822a1da2d7
+
+	measure 'Latest Volume YoY' = VAR m = [Latest Month] RETURN CALCULATE(AVERAGE(fact_retail_metrics[volume_yoy_pct]), REMOVEFILTERS(dim_date), dim_date[month] = m) / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ddf599fd-3956-57d6-9ba1-db58076eb91f
+
+	measure 'Latest Value YoY' = VAR m = [Latest Month] RETURN CALCULATE(AVERAGE(fact_retail_metrics[value_yoy_pct]), REMOVEFILTERS(dim_date), dim_date[month] = m) / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6312114b-8bba-56a4-b2e1-3a178b6a4732
+
+	measure 'Latest Online Share' = VAR m = [Latest Month] RETURN CALCULATE(AVERAGE(fact_retail_metrics[online_share_pct]), REMOVEFILTERS(dim_date), dim_date[month] = m) / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5c19d910-9599-5734-b765-c5e75f54b592
+
+	column sector_id
+		dataType: string
+		isHidden
+		lineageTag: d1f415d7-3d36-505e-8912-8afc2dae3687
+		summarizeBy: none
+		sourceColumn: sector_id
+
+	column month
+		dataType: dateTime
+		isHidden
+		lineageTag: 8114fd47-9d78-5f37-b431-07bf1b3e6306
+		summarizeBy: none
+		sourceColumn: month
+
+	column value_index
+		dataType: double
+		lineageTag: 7ef5368a-e14b-59f2-861d-f1e4392ffcbd
+		summarizeBy: none
+		sourceColumn: value_index
+
+	column volume_index
+		dataType: double
+		lineageTag: 8332fa6c-5c40-5831-b09c-21844a34dc05
+		summarizeBy: none
+		sourceColumn: volume_index
+
+	column online_share_pct
+		dataType: double
+		lineageTag: e6b1a05a-c50a-5bca-8ae2-1278e03b1c90
+		summarizeBy: none
+		sourceColumn: online_share_pct
+
+	column avg_weekly_sales_gbp_m
+		dataType: double
+		lineageTag: 6f6aeb89-19c8-54ef-aabd-f8f671164a9f
+		summarizeBy: none
+		sourceColumn: avg_weekly_sales_gbp_m
+
+	column implied_price_index
+		dataType: double
+		lineageTag: e024fb65-d4d6-5d4d-85c9-01ca9677004b
+		summarizeBy: none
+		sourceColumn: implied_price_index
+
+	column value_yoy_pct
+		dataType: double
+		lineageTag: 42f3a7bf-7e18-5771-8eca-2bd34a3b4f35
+		summarizeBy: none
+		sourceColumn: value_yoy_pct
+
+	column volume_yoy_pct
+		dataType: double
+		lineageTag: 66afe859-a14a-5ee1-9f28-ab5e7273178a
+		summarizeBy: none
+		sourceColumn: volume_yoy_pct
+
+	column price_yoy_pct
+		dataType: double
+		lineageTag: 9a0adb47-2a59-5b2d-9633-0b2a09f5332c
+		summarizeBy: none
+		sourceColumn: price_yoy_pct
+
+	column volume_12m_growth_pct
+		dataType: double
+		lineageTag: 630999a8-0b52-5950-a88c-64b2338f5f6f
+		summarizeBy: none
+		sourceColumn: volume_12m_growth_pct
+
+	partition fact_retail_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_retail_metrics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sector_id", type text}, {"month", type date}, {"value_index", type number}, {"volume_index", type number}, {"online_share_pct", type number}, {"avg_weekly_sales_gbp_m", type number}, {"implied_price_index", type number}, {"value_yoy_pct", type number}, {"volume_yoy_pct", type number}, {"price_yoy_pct", type number}, {"volume_12m_growth_pct", type number}}, "en-US")
+				in
+				    Typed

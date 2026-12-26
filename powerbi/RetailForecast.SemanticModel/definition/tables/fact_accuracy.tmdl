@@ -1,0 +1,84 @@
+table fact_accuracy
+	lineageTag: 467ff8fd-cb1b-5b93-bcf2-c88a91b7e940
+
+	measure 'Avg MAPE' = AVERAGE(fact_accuracy[mape]) / 100
+		formatString: 0.00%
+		lineageTag: 04a096a5-b880-5d1f-8b6a-bcdab85b823f
+
+	measure 'Avg MASE' = AVERAGE(fact_accuracy[mase])
+		formatString: 0.00
+		lineageTag: 40128c2f-1539-535a-a0a5-fe36d1d85807
+
+	measure 'Selected Model' = CALCULATE(FIRSTNONBLANK(fact_accuracy[model], 1), fact_accuracy[is_selected] = TRUE(), fact_accuracy[measure] = "volume_index")
+		lineageTag: 15caf08d-8924-5535-8dc3-4531ec40afbf
+
+	measure 'Selected Model MAPE' = CALCULATE(AVERAGE(fact_accuracy[mape]), fact_accuracy[is_selected] = TRUE(), fact_accuracy[measure] = "volume_index") / 100
+		formatString: 0.00%
+		lineageTag: cdbbd2ea-806e-5be6-9676-e15abf293755
+
+	measure 'Naive MAPE' = CALCULATE(AVERAGE(fact_accuracy[mape]), fact_accuracy[model] = "seasonal_naive", fact_accuracy[measure] = "volume_index") / 100
+		formatString: 0.00%
+		lineageTag: a0442177-d584-50b5-9430-20907ab8ac10
+
+	measure 'Error Reduction vs Naive' = 1 - DIVIDE([Selected Model MAPE], [Naive MAPE])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1cafed44-6a27-51ee-81a8-e05ccda6f501
+
+	column model
+		dataType: string
+		lineageTag: 5e03a19d-a3c7-54de-acbf-6630a46c9893
+		summarizeBy: none
+		sourceColumn: model
+
+	column mape
+		dataType: double
+		lineageTag: b71ace18-cb73-53cc-98a2-9330890be073
+		summarizeBy: none
+		sourceColumn: mape
+
+	column bias_pct
+		dataType: double
+		lineageTag: 2e7c9f1f-5394-512a-b26a-206eaae461e6
+		summarizeBy: none
+		sourceColumn: bias_pct
+
+	column n
+		dataType: int64
+		lineageTag: 55eeb2d0-c309-518a-acc1-25f16abedeee
+		summarizeBy: none
+		sourceColumn: n
+
+	column mase
+		dataType: double
+		lineageTag: 9aca698f-4d27-5279-9c4a-57041240db5f
+		summarizeBy: none
+		sourceColumn: mase
+
+	column sector_id
+		dataType: string
+		isHidden
+		lineageTag: 06adb321-025d-5935-a4f2-bcebad078608
+		summarizeBy: none
+		sourceColumn: sector_id
+
+	column measure
+		dataType: string
+		lineageTag: d7faa02f-ef96-5fcc-87bf-aa99e545b328
+		summarizeBy: none
+		sourceColumn: measure
+
+	column is_selected
+		dataType: boolean
+		lineageTag: 6bccf4cc-a42e-5f34-9eb4-c72c7e2de1d0
+		summarizeBy: none
+		sourceColumn: is_selected
+
+	partition fact_accuracy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_accuracy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"mape", type number}, {"bias_pct", type number}, {"n", Int64.Type}, {"mase", type number}, {"sector_id", type text}, {"measure", type text}, {"is_selected", type logical}}, "en-US")
+				in
+				    Typed

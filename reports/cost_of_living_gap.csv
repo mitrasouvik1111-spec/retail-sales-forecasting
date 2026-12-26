@@ -1,0 +1,9 @@
+sector_id,sector_name,value_growth_2019_2025_pct,volume_growth_2019_2025_pct,price_growth_2019_2025_pct
+ALL,All retailing,19.9,-2.6,23.2
+FOOD,Food stores,26.1,-5.7,33.7
+NONFOOD,Non-food stores (total),14.4,-2.9,17.8
+CLOTHING,Clothing & footwear,13.2,-5.0,19.1
+HOUSEHOLD,Household goods,6.6,-10.1,18.6
+OTHER,Other non-food,22.8,6.1,15.8
+NONSTORE,Non-store (mostly online),40.7,18.6,18.6
+FUEL,Automotive fuel,-3.8,-12.9,10.5

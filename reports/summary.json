@@ -1,0 +1,129 @@
+{
+  "latest_month": "Nov 2026",
+  "value_vs_volume_2019_2025": {
+    "ALL": {
+      "value_growth_2019_2025_pct": 19.9,
+      "volume_growth_2019_2025_pct": -2.6,
+      "price_growth_2019_2025_pct": 23.2
+    },
+    "FOOD": {
+      "value_growth_2019_2025_pct": 26.1,
+      "volume_growth_2019_2025_pct": -5.7,
+      "price_growth_2019_2025_pct": 33.7
+    },
+    "NONFOOD": {
+      "value_growth_2019_2025_pct": 14.4,
+      "volume_growth_2019_2025_pct": -2.9,
+      "price_growth_2019_2025_pct": 17.8
+    },
+    "CLOTHING": {
+      "value_growth_2019_2025_pct": 13.2,
+      "volume_growth_2019_2025_pct": -5.0,
+      "price_growth_2019_2025_pct": 19.1
+    },
+    "HOUSEHOLD": {
+      "value_growth_2019_2025_pct": 6.6,
+      "volume_growth_2019_2025_pct": -10.1,
+      "price_growth_2019_2025_pct": 18.6
+    },
+    "OTHER": {
+      "value_growth_2019_2025_pct": 22.8,
+      "volume_growth_2019_2025_pct": 6.1,
+      "price_growth_2019_2025_pct": 15.8
+    },
+    "NONSTORE": {
+      "value_growth_2019_2025_pct": 40.7,
+      "volume_growth_2019_2025_pct": 18.6,
+      "price_growth_2019_2025_pct": 18.6
+    },
+    "FUEL": {
+      "value_growth_2019_2025_pct": -3.8,
+      "volume_growth_2019_2025_pct": -12.9,
+      "price_growth_2019_2025_pct": 10.5
+    }
+  },
+  "december_index": {
+    "ALL": 121.6,
+    "FOOD": 113.8,
+    "NONFOOD": 135.5,
+    "CLOTHING": 141.6,
+    "HOUSEHOLD": 104.9,
+    "OTHER": 136.3,
+    "NONSTORE": 120.5,
+    "FUEL": 97.9
+  },
+  "online_share_all": {
+    "2019": 19.1,
+    "2020": 27.9,
+    "2021": 30.9,
+    "2024": 27.0,
+    "2025": 27.4,
+    "2026": 28.7
+  },
+  "accuracy_volume_avg": {
+    "ensemble": {
+      "mape": 2.863,
+      "mase": 0.765
+    },
+    "ets": {
+      "mape": 2.878,
+      "mase": 0.768
+    },
+    "theta": {
+      "mape": 3.015,
+      "mase": 0.802
+    },
+    "sarima": {
+      "mape": 3.068,
+      "mase": 0.827
+    },
+    "seasonal_naive": {
+      "mape": 3.491,
+      "mase": 0.938
+    }
+  },
+  "selected_models": {
+    "('value_index', 'ets')": 2,
+    "('value_index', 'sarima')": 5,
+    "('value_index', 'theta')": 1,
+    "('volume_index', 'ensemble')": 3,
+    "('volume_index', 'ets')": 4,
+    "('volume_index', 'sarima')": 1
+  },
+  "selected_mape_by_series": {
+    "('ALL', 'volume_index')": 1.5,
+    "('ALL', 'value_index')": 1.75,
+    "('FOOD', 'volume_index')": 1.54,
+    "('FOOD', 'value_index')": 1.87,
+    "('NONFOOD', 'volume_index')": 2.3,
+    "('NONFOOD', 'value_index')": 2.07,
+    "('CLOTHING', 'volume_index')": 3.36,
+    "('CLOTHING', 'value_index')": 3.4,
+    "('HOUSEHOLD', 'volume_index')": 2.83,
+    "('HOUSEHOLD', 'value_index')": 3.03,
+    "('OTHER', 'volume_index')": 3.55,
+    "('OTHER', 'value_index')": 3.47,
+    "('NONSTORE', 'volume_index')": 3.99,
+    "('NONSTORE', 'value_index')": 4.11,
+    "('FUEL', 'volume_index')": 3.13,
+    "('FUEL', 'value_index')": 6.14
+  },
+  "outlook_2027": {
+    "('ALL', 'value_index')": 5.15,
+    "('ALL', 'volume_index')": 1.68,
+    "('FOOD', 'value_index')": 3.11,
+    "('FOOD', 'volume_index')": -0.32,
+    "('NONFOOD', 'value_index')": 3.11,
+    "('NONFOOD', 'volume_index')": 0.98,
+    "('CLOTHING', 'value_index')": 0.71,
+    "('CLOTHING', 'volume_index')": -0.14,
+    "('HOUSEHOLD', 'value_index')": 2.66,
+    "('HOUSEHOLD', 'volume_index')": 1.85,
+    "('OTHER', 'value_index')": 5.05,
+    "('OTHER', 'volume_index')": 2.92,
+    "('NONSTORE', 'value_index')": 9.26,
+    "('NONSTORE', 'volume_index')": 5.74,
+    "('FUEL', 'value_index')": 8.59,
+    "('FUEL', 'volume_index')": 0.32
+  }
+}

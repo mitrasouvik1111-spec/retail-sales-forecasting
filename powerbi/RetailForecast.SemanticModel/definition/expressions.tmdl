@@ -1,0 +1,4 @@
+expression DataFolder = "C:\retail-sales-forecasting\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 1d8b4bff-effe-5c99-af80-4b2df85fd346
+
+	annotation PBI_ResultType = Text

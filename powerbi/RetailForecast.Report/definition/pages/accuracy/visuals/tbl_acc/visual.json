@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+  "name": "tbl_acc",
+  "position": {
+    "x": 20,
+    "y": 410,
+    "z": 3000,
+    "width": 1240,
+    "height": 290,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_sector"
+                    }
+                  },
+                  "Property": "sector_name"
+                }
+              },
+              "queryRef": "dim_sector.sector_name",
+              "nativeQueryRef": "Sector",
+              "displayName": "Sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Selected Model"
+                }
+              },
+              "queryRef": "fact_accuracy.Selected Model",
+              "nativeQueryRef": "Selected model",
+              "displayName": "Selected model"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Selected Model MAPE"
+                }
+              },
+              "queryRef": "fact_accuracy.Selected Model MAPE",
+              "nativeQueryRef": "Model MAPE",
+              "displayName": "Model MAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Naive MAPE"
+                }
+              },
+              "queryRef": "fact_accuracy.Naive MAPE",
+              "nativeQueryRef": "Seasonal naive MAPE",
+              "displayName": "Seasonal naive MAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_accuracy"
+                    }
+                  },
+                  "Property": "Error Reduction vs Naive"
+                }
+              },
+              "queryRef": "fact_accuracy.Error Reduction vs Naive",
+              "nativeQueryRef": "Error reduction",
+              "displayName": "Error reduction"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selected model per sector vs seasonal-naive benchmark'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

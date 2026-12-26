@@ -1,0 +1,31 @@
+relationship 916ebec6-8ecc-55fe-a2bd-a0eee0e6e2a0
+	fromColumn: fact_retail_metrics.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship 34cadc5c-72f8-5f82-8edf-542dd8e7fd9b
+	fromColumn: fact_retail_metrics.month
+	toColumn: dim_date.month
+
+relationship 1a1297c5-3e77-597e-89f6-472a4fd66943
+	fromColumn: fact_forecast.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship cb6f3801-370f-5f6b-b5fc-50c10634aeaf
+	fromColumn: fact_forecast.month
+	toColumn: dim_date.month
+
+relationship 4f5d2dd4-8627-5772-a15a-f6ae563ac7e4
+	fromColumn: fact_accuracy.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship 4f1a1e28-cad4-5a44-abc3-37bdb22c8403
+	fromColumn: fact_accuracy_horizon.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship 6fc3fa72-6f02-5c6b-86a2-2400a311465e
+	fromColumn: seasonality_index.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship 8af6ca0c-87e8-5115-920b-24a9ec17e3c5
+	fromColumn: outlook_2027.sector_id
+	toColumn: dim_sector.sector_id

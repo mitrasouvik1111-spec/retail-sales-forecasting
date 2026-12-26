@@ -1,0 +1,78 @@
+table outlook_2027
+	lineageTag: c2d3b3c4-3491-5bf8-946b-74e6c35fba7e
+
+	measure '2027 Volume Growth' = CALCULATE(AVERAGE(outlook_2027[growth_2027_pct]), outlook_2027[measure] = "volume_index") / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 84662928-bebb-5c51-b6ff-2b16a23c3897
+
+	measure '2027 Value Growth' = CALCULATE(AVERAGE(outlook_2027[growth_2027_pct]), outlook_2027[measure] = "value_index") / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2c2faac6-5960-56b1-ad72-a3ffc4152a30
+
+	measure '2027 Volume Low 80' = CALCULATE(AVERAGE(outlook_2027[growth_2027_lo80_pct]), outlook_2027[measure] = "volume_index") / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 688be340-cd1d-5c67-8fd0-68e95a72c892
+
+	measure '2027 Volume High 80' = CALCULATE(AVERAGE(outlook_2027[growth_2027_hi80_pct]), outlook_2027[measure] = "volume_index") / 100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2bce1918-c86e-57fc-aa39-7ab3d7aa4151
+
+	column sector_id
+		dataType: string
+		isHidden
+		lineageTag: 71b04676-41a5-5954-9e39-ac52c734f662
+		summarizeBy: none
+		sourceColumn: sector_id
+
+	column sector_name
+		dataType: string
+		isHidden
+		lineageTag: 7c3d16f7-6338-51bf-b4a9-16da766a9ba8
+		summarizeBy: none
+		sourceColumn: sector_name
+
+	column measure
+		dataType: string
+		lineageTag: 8551d4c1-0fcf-5277-b2b7-a170d225f493
+		summarizeBy: none
+		sourceColumn: measure
+
+	column avg_index_2026
+		dataType: double
+		lineageTag: a63d75e6-a73e-5a1f-aea9-703278cd2138
+		summarizeBy: none
+		sourceColumn: avg_index_2026
+
+	column avg_index_2027
+		dataType: double
+		lineageTag: 3134442e-2a15-5936-9d70-a826aabec9ee
+		summarizeBy: none
+		sourceColumn: avg_index_2027
+
+	column growth_2027_pct
+		dataType: double
+		lineageTag: ee782936-ec39-5300-866c-5cd8afb6027c
+		summarizeBy: none
+		sourceColumn: growth_2027_pct
+
+	column growth_2027_lo80_pct
+		dataType: double
+		lineageTag: 1430bf8b-f3dc-5773-9cc6-8bfe6136c43e
+		summarizeBy: none
+		sourceColumn: growth_2027_lo80_pct
+
+	column growth_2027_hi80_pct
+		dataType: double
+		lineageTag: 81cc7645-77ec-50d2-afe0-c24e32274b55
+		summarizeBy: none
+		sourceColumn: growth_2027_hi80_pct
+
+	partition outlook_2027 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "outlook_2027.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sector_id", type text}, {"sector_name", type text}, {"measure", type text}, {"avg_index_2026", type number}, {"avg_index_2027", type number}, {"growth_2027_pct", type number}, {"growth_2027_lo80_pct", type number}, {"growth_2027_hi80_pct", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,9 @@
+sector_id,sector_name,value_cdid,volume_cdid,online_cdid,sort_order,is_nonfood_subsector
+ALL,All retailing,J5AH,J5DD,J4MC,0,False
+FOOD,Food stores,EAFS,EAGW,KQ77,1,False
+NONFOOD,Non-food stores (total),EAFT,EAGX,KQ78,2,False
+CLOTHING,Clothing & footwear,EAFU,EAGY,KQ7B,3,True
+HOUSEHOLD,Household goods,EAFV,EAGZ,KQ7C,4,True
+OTHER,Other non-food,EAFW,EAHA,KQ79,5,True
+NONSTORE,Non-store (mostly online),J596,J5CL,KQ7A,6,False
+FUEL,Automotive fuel,J43H,J43V,,7,False

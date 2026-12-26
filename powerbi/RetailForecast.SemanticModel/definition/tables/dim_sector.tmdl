@@ -1,0 +1,56 @@
+table dim_sector
+	lineageTag: ed8f7b41-a072-5f51-ab09-7a6f968e8cff
+
+	column sector_id
+		dataType: string
+		lineageTag: f5fd2dc7-ec1f-5581-a24a-31e69bf44dc9
+		summarizeBy: none
+		sourceColumn: sector_id
+
+	column sector_name
+		dataType: string
+		lineageTag: 3fabb202-0c23-5ad4-b59a-cdebfea30fea
+		summarizeBy: none
+		sourceColumn: sector_name
+		sortByColumn: sort_order
+
+	column value_cdid
+		dataType: string
+		lineageTag: 6faea85b-e4e1-542e-855c-6ecd7ab33371
+		summarizeBy: none
+		sourceColumn: value_cdid
+
+	column volume_cdid
+		dataType: string
+		lineageTag: b716e92b-9479-5c58-82e1-780fded6965b
+		summarizeBy: none
+		sourceColumn: volume_cdid
+
+	column online_cdid
+		dataType: string
+		lineageTag: 84d0cded-ac10-58f9-82a0-d11ccf0e0a37
+		summarizeBy: none
+		sourceColumn: online_cdid
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: bf9886ca-c125-5764-97f3-03eba8a16d37
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column is_nonfood_subsector
+		dataType: boolean
+		lineageTag: f3354364-1947-59b6-a5e1-e9d123e96b66
+		summarizeBy: none
+		sourceColumn: is_nonfood_subsector
+
+	partition dim_sector = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_sector.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sector_id", type text}, {"sector_name", type text}, {"value_cdid", type text}, {"volume_cdid", type text}, {"online_cdid", type text}, {"sort_order", Int64.Type}, {"is_nonfood_subsector", type logical}}, "en-US")
+				in
+				    Typed
